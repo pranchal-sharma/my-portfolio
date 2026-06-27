@@ -1,0 +1,775 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pranchal Sharma — Data Operations Leader</title>
+  <meta name="description" content="Portfolio of Pranchal Sharma — Data Operations Leader, Analytics Engineer, and People Manager with 11 years of enterprise data experience." />
+  <meta property="og:title" content="Pranchal Sharma — Data Operations Leader" />
+  <meta property="og:description" content="11 years driving large-scale data programmes, process automation, and team capability." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Sora:wght@600;700&display=swap" rel="stylesheet" />
+  <style>
+    /* ── TOKENS ─────────────────────────────────────────── */
+    :root {
+      --teal:        #1D9E75;
+      --teal-light:  #E1F5EE;
+      --teal-mid:    #9FE1CB;
+      --teal-deep:   #0F6E56;
+      --ink:         #111210;
+      --ink-2:       #3D3E3B;
+      --ink-3:       #6B6C69;
+      --surface:     #F7F8F6;
+      --surface-2:   #EDEFEB;
+      --border:      rgba(0,0,0,.08);
+      --border-2:    rgba(0,0,0,.14);
+      --white:       #FFFFFF;
+      --radius-sm:   6px;
+      --radius-md:   10px;
+      --radius-lg:   16px;
+      --font-display:'Sora', sans-serif;
+      --font-body:   'Inter', sans-serif;
+      --shadow-card: 0 1px 3px rgba(0,0,0,.06), 0 4px 16px rgba(0,0,0,.04);
+    }
+
+    /* ── RESET ──────────────────────────────────────────── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: var(--font-body);
+      background: var(--surface);
+      color: var(--ink);
+      font-size: 15px;
+      line-height: 1.7;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: var(--teal-deep); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    ul { list-style: none; }
+
+    /* ── LAYOUT ─────────────────────────────────────────── */
+    .container { max-width: 780px; margin: 0 auto; padding: 0 24px; }
+
+    /* ── NAV ────────────────────────────────────────────── */
+    header {
+      position: sticky; top: 0; z-index: 100;
+      background: rgba(247,248,246,.92);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 0.5px solid var(--border);
+    }
+    .nav-inner {
+      display: flex; align-items: center; justify-content: space-between;
+      height: 58px;
+    }
+    .nav-logo {
+      font-family: var(--font-display);
+      font-size: 17px; font-weight: 700;
+      color: var(--ink); letter-spacing: -.02em;
+    }
+    .nav-logo span { color: var(--teal); }
+    .nav-links { display: flex; gap: 4px; }
+    .nav-links a {
+      font-size: 13px; font-weight: 500; color: var(--ink-3);
+      padding: 6px 12px; border-radius: 99px;
+      transition: background .15s, color .15s;
+    }
+    .nav-links a:hover, .nav-links a.active {
+      background: var(--teal-light); color: var(--teal-deep);
+      text-decoration: none;
+    }
+    .nav-cta {
+      font-size: 13px; font-weight: 600;
+      background: var(--teal); color: var(--white) !important;
+      padding: 7px 16px; border-radius: 99px;
+      transition: background .15s;
+    }
+    .nav-cta:hover { background: var(--teal-deep) !important; text-decoration: none; }
+    .hamburger { display: none; background: none; border: none; cursor: pointer; padding: 6px; }
+    .hamburger span {
+      display: block; width: 22px; height: 2px;
+      background: var(--ink); border-radius: 2px;
+      margin: 4px 0; transition: all .2s;
+    }
+    .mobile-menu {
+      display: none; flex-direction: column; gap: 4px;
+      padding: 12px 24px 16px; border-top: 0.5px solid var(--border);
+    }
+    .mobile-menu.open { display: flex; }
+    .mobile-menu a {
+      font-size: 14px; font-weight: 500; color: var(--ink-2);
+      padding: 10px 0; border-bottom: 0.5px solid var(--border);
+    }
+    .mobile-menu a:last-child { border: none; }
+
+    /* ── HERO ───────────────────────────────────────────── */
+    .hero {
+      padding: 80px 0 64px;
+      background: var(--white);
+      border-bottom: 0.5px solid var(--border);
+    }
+    .hero-eyebrow {
+      font-size: 11px; font-weight: 600; letter-spacing: .1em;
+      text-transform: uppercase; color: var(--teal-deep);
+      margin-bottom: 16px;
+    }
+    .hero h1 {
+      font-family: var(--font-display);
+      font-size: clamp(34px, 6vw, 54px);
+      font-weight: 700; line-height: 1.08;
+      letter-spacing: -.03em; color: var(--ink);
+      margin-bottom: 20px;
+    }
+    .hero h1 .accent { color: var(--teal); }
+    .hero-sub {
+      font-size: 16px; color: var(--ink-3);
+      max-width: 560px; line-height: 1.7;
+      margin-bottom: 28px;
+    }
+    .hero-pills { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 36px; }
+    .pill {
+      font-size: 12px; font-weight: 500;
+      padding: 5px 13px; border-radius: 99px;
+      background: var(--teal-light); color: var(--teal-deep);
+      border: 0.5px solid var(--teal-mid);
+    }
+    .hero-actions { display: flex; gap: 10px; flex-wrap: wrap; }
+    .btn-primary {
+      display: inline-flex; align-items: center; gap: 6px;
+      font-size: 14px; font-weight: 600; color: var(--white);
+      background: var(--teal); padding: 10px 22px;
+      border-radius: 99px; border: none; cursor: pointer;
+      transition: background .15s, transform .1s;
+      text-decoration: none;
+    }
+    .btn-primary:hover { background: var(--teal-deep); transform: translateY(-1px); text-decoration: none; color: var(--white); }
+    .btn-secondary {
+      display: inline-flex; align-items: center; gap: 6px;
+      font-size: 14px; font-weight: 500; color: var(--ink-2);
+      background: var(--white); padding: 10px 20px;
+      border-radius: 99px; border: 1px solid var(--border-2);
+      cursor: pointer; transition: border-color .15s, transform .1s;
+      text-decoration: none;
+    }
+    .btn-secondary:hover { border-color: var(--teal); color: var(--teal-deep); transform: translateY(-1px); text-decoration: none; }
+
+    /* ── METRICS STRIP ──────────────────────────────────── */
+    .metrics-strip {
+      background: var(--ink);
+      padding: 36px 0;
+    }
+    .metrics-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 0;
+    }
+    .metric {
+      text-align: center;
+      padding: 0 24px;
+      border-right: 0.5px solid rgba(255,255,255,.12);
+    }
+    .metric:last-child { border-right: none; }
+    .metric-val {
+      font-family: var(--font-display);
+      font-size: 32px; font-weight: 700;
+      color: var(--teal); line-height: 1;
+      margin-bottom: 6px;
+    }
+    .metric-lbl {
+      font-size: 12px; color: rgba(255,255,255,.55);
+      line-height: 1.4;
+    }
+
+    /* ── SECTIONS ───────────────────────────────────────── */
+    section { padding: 72px 0; }
+    section:nth-child(even) { background: var(--white); }
+    .section-eyebrow {
+      font-size: 11px; font-weight: 600; letter-spacing: .1em;
+      text-transform: uppercase; color: var(--teal-deep);
+      margin-bottom: 8px;
+    }
+    .section-title {
+      font-family: var(--font-display);
+      font-size: clamp(22px, 4vw, 30px); font-weight: 700;
+      letter-spacing: -.02em; color: var(--ink);
+      margin-bottom: 40px;
+    }
+    .section-divider {
+      width: 32px; height: 3px;
+      background: var(--teal); border-radius: 2px;
+      margin: 12px 0 40px;
+    }
+
+    /* ── EXPERIENCE ─────────────────────────────────────── */
+    .exp-timeline { display: flex; flex-direction: column; gap: 20px; }
+    .exp-card {
+      background: var(--white);
+      border: 0.5px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 28px 28px 24px;
+      box-shadow: var(--shadow-card);
+      transition: box-shadow .2s, transform .2s;
+    }
+    .exp-card:hover { box-shadow: 0 4px 24px rgba(0,0,0,.09); transform: translateY(-2px); }
+    .exp-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; margin-bottom: 4px; }
+    .exp-role { font-size: 16px; font-weight: 600; color: var(--ink); }
+    .exp-badge {
+      font-size: 11px; font-weight: 600; white-space: nowrap;
+      padding: 3px 10px; border-radius: 99px;
+      background: var(--teal-light); color: var(--teal-deep);
+    }
+    .exp-meta { font-size: 13px; color: var(--ink-3); margin-bottom: 16px; }
+    .exp-meta strong { color: var(--ink-2); font-weight: 500; }
+    .exp-bullets { display: flex; flex-direction: column; gap: 6px; }
+    .exp-bullets li {
+      font-size: 14px; color: var(--ink-3); line-height: 1.65;
+      padding-left: 18px; position: relative;
+    }
+    .exp-bullets li::before {
+      content: ''; position: absolute; left: 0; top: 9px;
+      width: 6px; height: 6px; border-radius: 50%;
+      background: var(--teal);
+    }
+    .impact-chip {
+      display: inline-block;
+      font-size: 11px; font-weight: 600;
+      padding: 1px 8px; border-radius: 4px;
+      background: var(--teal-light); color: var(--teal-deep);
+      margin-left: 4px; vertical-align: middle;
+    }
+
+    /* ── PROJECTS ───────────────────────────────────────── */
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+    }
+    .proj-card {
+      background: var(--surface);
+      border: 0.5px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 24px;
+      transition: box-shadow .2s, transform .2s, border-color .2s;
+    }
+    .proj-card:hover {
+      box-shadow: var(--shadow-card);
+      transform: translateY(-2px);
+      border-color: var(--teal-mid);
+    }
+    .proj-icon {
+      width: 40px; height: 40px; border-radius: var(--radius-md);
+      background: var(--teal-light);
+      display: flex; align-items: center; justify-content: center;
+      margin-bottom: 14px;
+    }
+    .proj-icon svg { width: 20px; height: 20px; stroke: var(--teal-deep); fill: none; stroke-width: 1.8; }
+    .proj-title { font-size: 15px; font-weight: 600; color: var(--ink); margin-bottom: 8px; }
+    .proj-desc { font-size: 13px; color: var(--ink-3); line-height: 1.65; margin-bottom: 14px; }
+    .proj-tags { display: flex; flex-wrap: wrap; gap: 5px; }
+    .proj-tag {
+      font-size: 11px; font-weight: 500;
+      padding: 3px 9px; border-radius: 4px;
+      background: var(--teal-light); color: var(--teal-deep);
+    }
+
+    /* ── SKILLS ─────────────────────────────────────────── */
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+    }
+    .skill-cat {
+      background: var(--surface);
+      border: 0.5px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 20px 22px;
+    }
+    .skill-cat-label {
+      font-size: 11px; font-weight: 600;
+      text-transform: uppercase; letter-spacing: .08em;
+      color: var(--ink-3); margin-bottom: 12px;
+    }
+    .skill-tags { display: flex; flex-wrap: wrap; gap: 7px; }
+    .skill-tag {
+      font-size: 12px; font-weight: 500;
+      padding: 4px 11px; border-radius: var(--radius-sm);
+      background: var(--white);
+      color: var(--ink-2);
+      border: 0.5px solid var(--border-2);
+    }
+
+    /* ── ABOUT / LEADERSHIP ─────────────────────────────── */
+    .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+    .about-block {
+      background: var(--white);
+      border: 0.5px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 28px;
+      box-shadow: var(--shadow-card);
+    }
+    .about-block h3 { font-size: 16px; font-weight: 600; color: var(--ink); margin-bottom: 12px; }
+    .about-block p, .about-block li { font-size: 14px; color: var(--ink-3); line-height: 1.7; }
+    .about-block li { padding-left: 16px; position: relative; margin-bottom: 6px; }
+    .about-block li::before { content: ''; position: absolute; left: 0; top: 9px; width: 5px; height: 5px; border-radius: 50%; background: var(--teal); }
+
+    /* ── CONTACT ────────────────────────────────────────── */
+    #contact { background: var(--ink); }
+    #contact .section-eyebrow { color: var(--teal-mid); }
+    #contact .section-title { color: var(--white); }
+    .contact-grid {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px;
+      margin-bottom: 32px;
+    }
+    .contact-card {
+      background: rgba(255,255,255,.06);
+      border: 0.5px solid rgba(255,255,255,.12);
+      border-radius: var(--radius-lg);
+      padding: 20px 22px;
+      display: flex; align-items: center; gap: 12px;
+    }
+    .contact-icon {
+      width: 36px; height: 36px; border-radius: var(--radius-md);
+      background: rgba(29,158,117,.2);
+      display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+    }
+    .contact-icon svg { width: 18px; height: 18px; stroke: var(--teal); fill: none; stroke-width: 1.8; }
+    .contact-label { font-size: 11px; color: rgba(255,255,255,.4); margin-bottom: 2px; }
+    .contact-val { font-size: 13px; font-weight: 500; color: var(--white); }
+    .contact-val a { color: var(--white); }
+    .contact-val a:hover { color: var(--teal-mid); }
+
+    /* ── FOOTER ─────────────────────────────────────────── */
+    footer {
+      background: var(--ink);
+      border-top: 0.5px solid rgba(255,255,255,.08);
+      padding: 20px 0;
+      text-align: center;
+      font-size: 12px; color: rgba(255,255,255,.3);
+    }
+
+    /* ── SCROLL ANIMATIONS ──────────────────────────────── */
+    .reveal {
+      opacity: 0; transform: translateY(18px);
+      transition: opacity .5s ease, transform .5s ease;
+    }
+    .reveal.visible { opacity: 1; transform: none; }
+
+    /* ── RESPONSIVE ─────────────────────────────────────── */
+    @media (max-width: 640px) {
+      .nav-links { display: none; }
+      .hamburger { display: block; }
+      .metrics-grid { grid-template-columns: repeat(2, 1fr); }
+      .metric { border-right: none; border-bottom: 0.5px solid rgba(255,255,255,.12); padding: 16px 0; }
+      .metric:nth-child(odd) { border-right: 0.5px solid rgba(255,255,255,.12); }
+      .metric:nth-last-child(-n+2) { border-bottom: none; }
+      .projects-grid, .skills-grid, .about-grid, .contact-grid { grid-template-columns: 1fr; }
+      .hero { padding: 52px 0 40px; }
+      .exp-head { flex-direction: column; gap: 6px; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ── HEADER ─────────────────────────────────────────── -->
+<header>
+  <div class="container">
+    <nav class="nav-inner">
+      <a href="#" class="nav-logo">PS<span>.</span></a>
+      <div class="nav-links">
+        <a href="#experience" class="active">Experience</a>
+        <a href="#projects">Projects</a>
+        <a href="#skills">Skills</a>
+        <a href="#about">About</a>
+        <a href="#contact" class="nav-cta">Contact</a>
+      </div>
+      <button class="hamburger" aria-label="Open menu" onclick="toggleMenu()">
+        <span></span><span></span><span></span>
+      </button>
+    </nav>
+  </div>
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="#experience" onclick="toggleMenu()">Experience</a>
+    <a href="#projects" onclick="toggleMenu()">Projects</a>
+    <a href="#skills" onclick="toggleMenu()">Skills</a>
+    <a href="#about" onclick="toggleMenu()">About</a>
+    <a href="#contact" onclick="toggleMenu()">Contact</a>
+  </div>
+</header>
+
+<!-- ── HERO ───────────────────────────────────────────── -->
+<section class="hero">
+  <div class="container">
+    <p class="hero-eyebrow">Data Operations · Analytics · People Leadership</p>
+    <h1>Pranchal<br><span class="accent">Sharma</span></h1>
+    <p class="hero-sub">
+      11 years driving large-scale data programmes, process automation, and team capability across high-impact environments — from data sourcing and quality engineering to vendor governance and executive insight delivery.
+    </p>
+    <div class="hero-pills">
+      <span class="pill">VP – Data Delivery · BlackRock</span>
+      <span class="pill">Python · SQL · Power BI · Tableau</span>
+      <span class="pill">AI Adoption Champion</span>
+      <span class="pill">People Manager · 7 Direct Reports</span>
+      <span class="pill">Available Immediately</span>
+    </div>
+    <div class="hero-actions">
+      <a href="#contact" class="btn-primary">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+        Get in touch
+      </a>
+      <a href="#projects" class="btn-secondary">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+        View impact projects
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ── METRICS STRIP ──────────────────────────────────── -->
+<div class="metrics-strip">
+  <div class="container">
+    <div class="metrics-grid">
+      <div class="metric">
+        <div class="metric-val">500+</div>
+        <div class="metric-lbl">Data feeds owned &amp; governed</div>
+      </div>
+      <div class="metric">
+        <div class="metric-val">40%</div>
+        <div class="metric-lbl">Dev cycle time reduced via AI</div>
+      </div>
+      <div class="metric">
+        <div class="metric-val">~30%</div>
+        <div class="metric-lbl">Production issues eliminated</div>
+      </div>
+      <div class="metric">
+        <div class="metric-val">11 yrs</div>
+        <div class="metric-lbl">Enterprise data career</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ── EXPERIENCE ─────────────────────────────────────── -->
+<section id="experience">
+  <div class="container">
+    <p class="section-eyebrow">Career</p>
+    <h2 class="section-title">Work Experience</h2>
+    <div class="section-divider"></div>
+    <div class="exp-timeline">
+
+      <div class="exp-card reveal">
+        <div class="exp-head">
+          <div class="exp-role">Vice President — Data Sourcing &amp; Delivery Manager</div>
+          <span class="exp-badge">Jan 2025 – Mar 2026</span>
+        </div>
+        <p class="exp-meta"><strong>BlackRock India</strong> &nbsp;·&nbsp; Ghaziabad, India</p>
+        <ul class="exp-bullets">
+          <li>Led end-to-end data operations across 500+ data feeds (billions of records), owning SLA governance, sprint delivery, KPI tracking, and continuous improvement.</li>
+          <li>Developed and presented data-driven performance insights and risk dashboards to senior leadership using Python (pandas) and SQL (BigQuery, Snowflake).</li>
+          <li>Championed AI productivity tool adoption — ChatGPT, Gemini, GitHub Copilot — achieving <span class="impact-chip">~40% reduction</span> in development cycle time and enabling image-to-text automation use cases.</li>
+          <li>Drove process transformation initiatives — reduced vendor error rates by <span class="impact-chip">20–40%</span> and production issues by <span class="impact-chip">~30%</span> through workflow optimisation.</li>
+          <li>Managed a portfolio of 5 external vendors; established governance frameworks, structured business reviews, and remediation plans to drive service quality.</li>
+          <li>Led a team of 7 data engineers — set individual objectives, conducted monthly 1:1s, delivered direct performance feedback, and aligned team development with organisational goals.</li>
+          <li>Designed and delivered onboarding training covering data operations processes, tooling, and compliance policies.</li>
+        </ul>
+      </div>
+
+      <div class="exp-card reveal">
+        <div class="exp-head">
+          <div class="exp-role">Associate — Data Quality Engineer</div>
+          <span class="exp-badge">Nov 2021 – Dec 2024</span>
+        </div>
+        <p class="exp-meta"><strong>BlackRock India</strong> &nbsp;·&nbsp; Ghaziabad, India</p>
+        <ul class="exp-bullets">
+          <li>Operated as the sole data quality engineer for a 10-member pipeline team — designed and owned the end-to-end DQ framework across accuracy, consistency, integrity, and completeness.</li>
+          <li>Used Python (pandas, Jupyter notebooks) to ingest large datasets, profile data quality, detect and fix missing or incorrect records, and visualise findings for stakeholder reporting.</li>
+          <li>Queried and validated datasets using SQL on Google BigQuery — created views, joined tables, performed data indexing and transformations to support quality investigations and pipeline monitoring.</li>
+          <li>Built data quality visualisations in Jupyter, Power BI, and Tableau to communicate trends, error rates, and improvement progress to business and engineering stakeholders.</li>
+          <li>Achieved <span class="impact-chip">~30% reduction</span> in data and logic errors through automated multi-layer validation (Azure CI/CD, data profiling, peer reviews).</li>
+          <li>Built and scaled the DQ function from <span class="impact-chip">1 → 5 members</span> within 12 months; recognised as Early Career Champion for intern hiring contributions.</li>
+        </ul>
+      </div>
+
+      <div class="exp-card reveal">
+        <div class="exp-head">
+          <div class="exp-role">Lead / Senior / Software Quality Engineer</div>
+          <span class="exp-badge">Apr 2015 – Oct 2021</span>
+        </div>
+        <p class="exp-meta"><strong>Qualitest Group (QA InfoTech)</strong> &nbsp;·&nbsp; 6-year tenure</p>
+        <ul class="exp-bullets">
+          <li>Progressed from Software QE (Apr 2015) through Senior QE (Apr 2018) to Lead QE (Aug 2020) across data migration QA, platform delivery, and client operations management.</li>
+          <li>Led QA delivery for video streaming and OTT platforms — managed project lifecycle, release governance, SLA adherence, and JIRA workflow governance across parallel client engagements.</li>
+          <li>Validated a large-scale Oracle DB to Amazon Redshift data migration — designed KPI-driven test plans and used SQL to query and compare datasets across OBIEE and Tableau.</li>
+        </ul>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ── PROJECTS ────────────────────────────────────────── -->
+<section id="projects">
+  <div class="container">
+    <p class="section-eyebrow">Impact</p>
+    <h2 class="section-title">High-Impact Initiatives</h2>
+    <div class="section-divider"></div>
+    <div class="projects-grid">
+
+      <div class="proj-card reveal">
+        <div class="proj-icon">
+          <svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 1 0 10 10A10 10 0 0 0 12 2zm0 18a8 8 0 1 1 8-8 8 8 0 0 1-8 8z"/><path d="M12 6v6l4 2"/></svg>
+        </div>
+        <h3 class="proj-title">AI Productivity Transformation</h3>
+        <p class="proj-desc">Led enterprise-wide adoption of AI tools (ChatGPT, Gemini, GitHub Copilot) across the data operations team. Delivered a ~40% reduction in development cycle time and enabled image-to-text automation use cases.</p>
+        <div class="proj-tags">
+          <span class="proj-tag">AI / LLM Tooling</span>
+          <span class="proj-tag">Process Automation</span>
+          <span class="proj-tag">~40% efficiency gain</span>
+        </div>
+      </div>
+
+      <div class="proj-card reveal">
+        <div class="proj-icon">
+          <svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+        </div>
+        <h3 class="proj-title">Data Quality Framework (0→1)</h3>
+        <p class="proj-desc">Designed and built the entire DQ framework as the sole engineer for a 10-person pipeline team. Covered accuracy, consistency, integrity, and completeness — reducing logic errors by ~30% via Azure CI/CD multi-layer validation.</p>
+        <div class="proj-tags">
+          <span class="proj-tag">Python / pandas</span>
+          <span class="proj-tag">Azure CI/CD</span>
+          <span class="proj-tag">~30% error reduction</span>
+        </div>
+      </div>
+
+      <div class="proj-card reveal">
+        <div class="proj-icon">
+          <svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+        </div>
+        <h3 class="proj-title">Vendor Governance Programme</h3>
+        <p class="proj-desc">Established end-to-end governance frameworks, structured quarterly business reviews, and remediation plans across 5 external data and technology vendors — reducing vendor error rates by 20–40%.</p>
+        <div class="proj-tags">
+          <span class="proj-tag">Vendor Management</span>
+          <span class="proj-tag">SLA Governance</span>
+          <span class="proj-tag">20–40% error reduction</span>
+        </div>
+      </div>
+
+      <div class="proj-card reveal">
+        <div class="proj-icon">
+          <svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="3" y1="15" x2="21" y2="15"/><line x1="9" y1="3" x2="9" y2="21"/><line x1="15" y1="3" x2="15" y2="21"/></svg>
+        </div>
+        <h3 class="proj-title">Executive Risk Dashboards</h3>
+        <p class="proj-desc">Built and presented data-driven performance insights and risk dashboards to senior leadership — using Python (pandas), SQL (BigQuery/Snowflake), Power BI, and Tableau — enabling transparent, data-backed decision-making.</p>
+        <div class="proj-tags">
+          <span class="proj-tag">Power BI</span>
+          <span class="proj-tag">Tableau</span>
+          <span class="proj-tag">BigQuery / Snowflake</span>
+        </div>
+      </div>
+
+      <div class="proj-card reveal">
+        <div class="proj-icon">
+          <svg viewBox="0 0 24 24"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg>
+        </div>
+        <h3 class="proj-title">Team Capability Scaling</h3>
+        <p class="proj-desc">Grew the data quality team from 1 to 5 members in 12 months. Designed onboarding training and coaching frameworks, and was recognised as Early Career Champion for contributions to intern hiring.</p>
+        <div class="proj-tags">
+          <span class="proj-tag">People Leadership</span>
+          <span class="proj-tag">Training Design</span>
+          <span class="proj-tag">5× headcount growth</span>
+        </div>
+      </div>
+
+      <div class="proj-card reveal">
+        <div class="proj-icon">
+          <svg viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/></svg>
+        </div>
+        <h3 class="proj-title">Oracle → Redshift Migration QA</h3>
+        <p class="proj-desc">Validated a large-scale enterprise data migration from Oracle DB to Amazon Redshift. Designed KPI-driven test plans and used SQL to compare and reconcile datasets across OBIEE and Tableau reporting layers.</p>
+        <div class="proj-tags">
+          <span class="proj-tag">SQL</span>
+          <span class="proj-tag">Amazon Redshift</span>
+          <span class="proj-tag">Data Migration QA</span>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ── SKILLS ─────────────────────────────────────────── -->
+<section id="skills">
+  <div class="container">
+    <p class="section-eyebrow">Capabilities</p>
+    <h2 class="section-title">Skills &amp; Tools</h2>
+    <div class="section-divider"></div>
+    <div class="skills-grid">
+      <div class="skill-cat reveal">
+        <p class="skill-cat-label">Languages &amp; Querying</p>
+        <div class="skill-tags">
+          <span class="skill-tag">Python</span>
+          <span class="skill-tag">pandas</span>
+          <span class="skill-tag">Jupyter Notebooks</span>
+          <span class="skill-tag">SQL</span>
+          <span class="skill-tag">BigQuery</span>
+          <span class="skill-tag">Snowflake</span>
+          <span class="skill-tag">GCP</span>
+        </div>
+      </div>
+      <div class="skill-cat reveal">
+        <p class="skill-cat-label">Visualisation &amp; BI</p>
+        <div class="skill-tags">
+          <span class="skill-tag">Power BI</span>
+          <span class="skill-tag">Tableau</span>
+          <span class="skill-tag">Jupyter (visual)</span>
+          <span class="skill-tag">OBIEE</span>
+        </div>
+      </div>
+      <div class="skill-cat reveal">
+        <p class="skill-cat-label">AI &amp; Automation</p>
+        <div class="skill-tags">
+          <span class="skill-tag">ChatGPT</span>
+          <span class="skill-tag">Google Gemini</span>
+          <span class="skill-tag">GitHub Copilot</span>
+          <span class="skill-tag">Claude</span>
+          <span class="skill-tag">LLM Workflow Automation</span>
+        </div>
+      </div>
+      <div class="skill-cat reveal">
+        <p class="skill-cat-label">Data Operations</p>
+        <div class="skill-tags">
+          <span class="skill-tag">SLA / KPI Management</span>
+          <span class="skill-tag">Pipeline Governance</span>
+          <span class="skill-tag">DQ Framework Design</span>
+          <span class="skill-tag">Agile / Sprint Delivery</span>
+          <span class="skill-tag">Process Automation</span>
+        </div>
+      </div>
+      <div class="skill-cat reveal">
+        <p class="skill-cat-label">Leadership &amp; Enablement</p>
+        <div class="skill-tags">
+          <span class="skill-tag">People Management</span>
+          <span class="skill-tag">Team Coaching</span>
+          <span class="skill-tag">Training Design &amp; Delivery</span>
+          <span class="skill-tag">Stakeholder Management</span>
+          <span class="skill-tag">Vendor Governance</span>
+        </div>
+      </div>
+      <div class="skill-cat reveal">
+        <p class="skill-cat-label">Tools &amp; Platforms</p>
+        <div class="skill-tags">
+          <span class="skill-tag">Azure DevOps</span>
+          <span class="skill-tag">JIRA</span>
+          <span class="skill-tag">Confluence</span>
+          <span class="skill-tag">Airtable</span>
+          <span class="skill-tag">Miro</span>
+          <span class="skill-tag">SharePoint</span>
+          <span class="skill-tag">HP ALM</span>
+          <span class="skill-tag">POSTMAN</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── ABOUT ──────────────────────────────────────────── -->
+<section id="about">
+  <div class="container">
+    <p class="section-eyebrow">Background</p>
+    <h2 class="section-title">About Me</h2>
+    <div class="section-divider"></div>
+    <div class="about-grid">
+      <div class="about-block reveal">
+        <h3>Professional Summary</h3>
+        <p>
+          Data operations and analytics leader with 11 years of experience driving large-scale data programmes, process automation, and team capability across high-impact environments.
+          <br><br>
+          Proven track record of leading end-to-end data operations — from data sourcing and quality engineering to vendor governance and business insight delivery. Champion of AI and automation adoption, delivering measurable efficiency gains. Available to start immediately.
+        </p>
+      </div>
+      <div class="about-block reveal">
+        <h3>Education</h3>
+        <ul>
+          <li><strong>B.Tech, Computer Science &amp; Engineering</strong><br>Dr. APJ Abdul Kalam Technical University (AKTU), Greater Noida — 2011–2015</li>
+        </ul>
+        <br>
+        <h3>Leadership &amp; Community</h3>
+        <ul>
+          <li>Core committee member co-managing the BlackRock Cricket League (2022–2026) — end-to-end event operations for 150+ participants across 8–9 teams.</li>
+          <li>Captained the team for one season; led the team to two finals.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── CONTACT ────────────────────────────────────────── -->
+<section id="contact">
+  <div class="container">
+    <p class="section-eyebrow">Get in Touch</p>
+    <h2 class="section-title">Let's Connect</h2>
+    <div class="section-divider" style="background:var(--teal);"></div>
+    <div class="contact-grid">
+      <div class="contact-card">
+        <div class="contact-icon">
+          <svg viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+        </div>
+        <div>
+          <p class="contact-label">Email</p>
+          <p class="contact-val"><a href="mailto:pranchal.sharma304@gmail.com">pranchal.sharma304@gmail.com</a></p>
+        </div>
+      </div>
+      <div class="contact-card">
+        <div class="contact-icon">
+          <svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.61 3.4 2 2 0 0 1 3.59 1.22h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 8.87a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+        </div>
+        <div>
+          <p class="contact-label">Phone</p>
+          <p class="contact-val"><a href="tel:+919873383540">+91-9873383540</a></p>
+        </div>
+      </div>
+      <div class="contact-card">
+        <div class="contact-icon">
+          <svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+        </div>
+        <div>
+          <p class="contact-label">Location</p>
+          <p class="contact-val">Ghaziabad, India</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── FOOTER ─────────────────────────────────────────── -->
+<footer>
+  <div class="container">
+    <p>© 2026 Pranchal Sharma &nbsp;·&nbsp; Data Operations Leader &nbsp;·&nbsp; Available Immediately</p>
+  </div>
+</footer>
+
+<script>
+  /* mobile menu */
+  function toggleMenu() {
+    document.getElementById('mobileMenu').classList.toggle('open');
+  }
+
+  /* scroll reveal */
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); observer.unobserve(e.target); } });
+  }, { threshold: 0.08 });
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+  /* active nav highlight on scroll */
+  const sections = document.querySelectorAll('section[id], div[id]');
+  const navLinks = document.querySelectorAll('.nav-links a');
+  window.addEventListener('scroll', () => {
+    let current = '';
+    sections.forEach(s => { if (window.scrollY >= s.offsetTop - 80) current = s.id; });
+    navLinks.forEach(a => {
+      a.classList.toggle('active', a.getAttribute('href') === '#' + current);
+    });
+  });
+</script>
+</body>
+</html>
